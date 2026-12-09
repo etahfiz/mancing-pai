@@ -291,7 +291,7 @@
       <div class="panel-section row-between" style="background:#f0f9ff;border-color:#bae6fd;">
         <div>
           <div style="font-size:0.7rem;font-weight:800;color:#0369a1;">Token Sesi Terjadwal</div>
-          <div id="cdTokenText" style="font-size:1.05rem;font-weight:900;letter-spacing:0.08em;">LATIHAN7</div>
+          <div id="cdTokenText" style="font-size:1.05rem;font-weight:900;letter-spacing:0.08em;">REMIDIAL</div>
         </div>
         <div style="text-align:right;">
           <div style="font-size:0.7rem;font-weight:700;color:#64748b;">Target Poin</div>
@@ -355,7 +355,7 @@
 
         <div id="quickTokenRow" class="row-between">
           <button type="button" id="btnQuickToken" onclick="fillPracticeToken()" class="btn btn-soft btn-xs" style="background:#f0f9ff;border-color:#bae6fd;color:#0369a1;">
-            ✨ Isi Token: LATIHAN7
+            ✨ Isi Token: REMIDIAL
           </button>
           <span style="font-size:0.7rem;font-weight:700;color:#64748b;">Target: <b id="uiLoginTarget">100</b> Poin</span>
         </div>
@@ -667,7 +667,7 @@
             <div><label class="label">Tanggal</label><input id="ovDate" type="date" class="input" /></div>
             <div><label class="label">Jam Mulai (WIB)</label><input id="ovStart" type="time" value="18:00" class="input" /></div>
             <div><label class="label">Jam Selesai (WIB)</label><input id="ovEnd" type="time" value="21:00" class="input" /></div>
-            <div><label class="label">Token Khusus</label><input id="ovToken" type="text" placeholder="LATIHAN7" class="input" style="text-transform:uppercase;" /></div>
+            <div><label class="label">Token Khusus</label><input id="ovToken" type="text" placeholder="REMIDIAL" class="input" style="text-transform:uppercase;" /></div>
           </div>
           <div class="row-wrap" style="padding-top:0.35rem;">
             <button type="button" onclick="applyTeacherManualSchedule()" class="btn btn-indigo btn-sm">🔒 Aktifkan Kunci Jadwal</button>
@@ -850,7 +850,7 @@
         school: "SMPN 4 Malang",
         classes: ["7A", "7B", "7C", "7D", "7E", "7F", "7G", "7H", "7I"],
         targetScore: 100,
-        quickToken: "LATIHAN7",
+        quickToken: "REMIDIAL",
         teacherPassword: "123456",
         offlineAntiCheat: false,
         depths: {
@@ -1031,8 +1031,8 @@
     const tokenDirty = new Map();
     let lastPublishAt = 0;
     let pendingPublishTimer = null;
-    let teacherWatchToken = APP_CONFIG.quickToken || 'LATIHAN7';
-    let resultsViewToken = APP_CONFIG.quickToken || 'LATIHAN7';
+    let teacherWatchToken = APP_CONFIG.quickToken || 'REMIDIAL';
+    let resultsViewToken = APP_CONFIG.quickToken || 'REMIDIAL';
 
     // State Pemain Aktif
     let player = {
@@ -1360,7 +1360,7 @@
 
     function fillPracticeToken() {
       const el = document.getElementById('inputToken');
-      el.value = APP_CONFIG.quickToken || 'LATIHAN7';
+      el.value = APP_CONFIG.quickToken || 'REMIDIAL';
       el.focus();
     }
 
@@ -2428,7 +2428,7 @@
         school: document.getElementById('cfgSchool').value.trim() || 'Sekolah Nusantara',
         classes: classesRaw.length ? classesRaw : ['7A', '7B', '7C'],
         targetScore: Math.max(10, parseInt(document.getElementById('cfgTarget').value, 10) || 100),
-        quickToken: (document.getElementById('cfgQuickToken').value.trim().toUpperCase()) || 'LATIHAN7',
+        quickToken: (document.getElementById('cfgQuickToken').value.trim().toUpperCase()) || 'REMIDIAL',
         teacherPassword: document.getElementById('cfgPassword').value.trim() || '123456',
         offlineAntiCheat: document.getElementById('cfgOfflineCheat').value === 'true',
         depths: {
