@@ -291,7 +291,7 @@
       <div class="panel-section row-between" style="background:#f0f9ff;border-color:#bae6fd;">
         <div>
           <div style="font-size:0.7rem;font-weight:800;color:#0369a1;">Token Sesi Terjadwal</div>
-          <div id="cdTokenText" style="font-size:1.05rem;font-weight:900;letter-spacing:0.08em;">REMIDIAL</div>
+          <div id="cdTokenText" style="font-size:1.05rem;font-weight:900;letter-spacing:0.08em;">LATIHAN7</div>
         </div>
         <div style="text-align:right;">
           <div style="font-size:0.7rem;font-weight:700;color:#64748b;">Target Poin</div>
@@ -355,7 +355,7 @@
 
         <div id="quickTokenRow" class="row-between">
           <button type="button" id="btnQuickToken" onclick="fillPracticeToken()" class="btn btn-soft btn-xs" style="background:#f0f9ff;border-color:#bae6fd;color:#0369a1;">
-            ✨ Isi Token: REMIDIAL
+            ✨ Isi Token: LATIHAN7
           </button>
           <span style="font-size:0.7rem;font-weight:700;color:#64748b;">Target: <b id="uiLoginTarget">100</b> Poin</span>
         </div>
@@ -583,6 +583,35 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL ATURAN PERMAINAN (MUNCUL SAAT MASUK) ==================== -->
+  <div id="rulesModal" class="modal-backdrop hidden" style="z-index:82;">
+    <div class="modal-box stack" style="max-width:27rem;border:2px solid #0284c7;">
+      <div class="row-between">
+        <span class="badge badge-sky">📜 ATURAN PERMAINAN</span>
+        <span id="rulesTokenBadge" class="badge badge-emerald">ONLINE</span>
+      </div>
+      <h3 style="margin:0;font-size:1.1rem;font-weight:900;color:#0f172a;">Perhatikan Sebelum Memancing!</h3>
+      <div class="panel-section stack-sm" style="font-size:0.8rem;line-height:1.55;color:#1e293b;">
+        <div>🚫 <b>Dilarang melakukan pelanggaran</b> selama mengerjakan (pindah tab, keluar aplikasi, membuka <i>split-screen</i> / jendela mengambang, atau menyalin soal).</div>
+        <div>⚠️ Setiap pelanggaran saat soal terbuka akan <b>membatalkan soal dan mengurangi -2 poin</b> serta tercatat otomatis di Panel Guru.</div>
+        <div>🎯 Geser kapal tepat di atas ikan, lempar kail, dan kumpulkan skor hingga target <b id="rulesTargetPts">100</b> poin dengan jujur.</div>
+      </div>
+      <button type="button" onclick="closeModal('rulesModal')" class="btn btn-primary btn-block">Saya Siap & Patuhi Aturan 🎣</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DIKELUARKAN KARENA BANYAK KECURANGAN ==================== -->
+  <div id="kickedModal" class="modal-backdrop hidden" style="z-index:88;">
+    <div class="modal-box stack" style="max-width:26rem;text-align:center;border:2px solid #be123c;">
+      <div style="font-size:2.4rem;">⛔</div>
+      <h3 style="margin:0;color:#be123c;font-weight:900;">Anda Dikeluarkan dari Sistem</h3>
+      <p style="margin:0;font-size:0.84rem;font-weight:700;line-height:1.5;color:#334155;">
+        Sistem mendeteksi Anda telah melakukan banyak kecurangan selama mengerjakan. Seluruh progres permainan Anda telah direset dan Anda harus memulai lagi dari awal.
+      </p>
+      <button type="button" onclick="closeModal('kickedModal')" class="btn btn-rose btn-block">Mulai Ulang dari Awal</button>
+    </div>
+  </div>
+
   <!-- ==================== OVERLAY SPLIT SCREEN ==================== -->
   <div id="splitScreenOverlay" class="modal-backdrop hidden" style="z-index:90;background:rgba(2,6,23,0.96);">
     <div class="modal-box stack" style="max-width:24rem;text-align:center;">
@@ -601,7 +630,7 @@
       </div>
       <form onsubmit="handleTeacherAuth(event)" class="stack-sm">
         <div>
-          <label class="label" for="teacherPassInput">Kata Sandi Guru</label>
+          <label class="label" for="teacherPassInput">Kata Sandi Guru (default: 123456)</label>
           <input id="teacherPassInput" class="input" type="password" required placeholder="Masukkan sandi..." />
         </div>
         <div id="teacherAuthErr" class="hidden" style="color:#be123c;font-size:0.76rem;font-weight:800;">Sandi salah!</div>
@@ -667,7 +696,7 @@
             <div><label class="label">Tanggal</label><input id="ovDate" type="date" class="input" /></div>
             <div><label class="label">Jam Mulai (WIB)</label><input id="ovStart" type="time" value="18:00" class="input" /></div>
             <div><label class="label">Jam Selesai (WIB)</label><input id="ovEnd" type="time" value="21:00" class="input" /></div>
-            <div><label class="label">Token Khusus</label><input id="ovToken" type="text" placeholder="REMIDIAL" class="input" style="text-transform:uppercase;" /></div>
+            <div><label class="label">Token Khusus</label><input id="ovToken" type="text" placeholder="LATIHAN7" class="input" style="text-transform:uppercase;" /></div>
           </div>
           <div class="row-wrap" style="padding-top:0.35rem;">
             <button type="button" onclick="applyTeacherManualSchedule()" class="btn btn-indigo btn-sm">🔒 Aktifkan Kunci Jadwal</button>
@@ -850,7 +879,7 @@
         school: "SMPN 4 Malang",
         classes: ["7A", "7B", "7C", "7D", "7E", "7F", "7G", "7H", "7I"],
         targetScore: 100,
-        quickToken: "REMIDIAL",
+        quickToken: "LATIHAN7",
         teacherPassword: "123456",
         offlineAntiCheat: false,
         depths: {
@@ -1031,8 +1060,8 @@
     const tokenDirty = new Map();
     let lastPublishAt = 0;
     let pendingPublishTimer = null;
-    let teacherWatchToken = APP_CONFIG.quickToken || 'REMIDIAL';
-    let resultsViewToken = APP_CONFIG.quickToken || 'REMIDIAL';
+    let teacherWatchToken = APP_CONFIG.quickToken || 'LATIHAN7';
+    let resultsViewToken = APP_CONFIG.quickToken || 'LATIHAN7';
 
     // State Pemain Aktif
     let player = {
@@ -1048,6 +1077,8 @@
     let activeTargetFish = null;
     let questionOpenedAt = 0;
     let optionUnlockTimer = null;
+    let lastCheatAt = 0;
+    const MAX_CHEAT_LIMIT = 15;
 
     // State Kanvas Memancing
     let canvas, ctx, cw = 800, ch = 420;
@@ -1360,7 +1391,7 @@
 
     function fillPracticeToken() {
       const el = document.getElementById('inputToken');
-      el.value = APP_CONFIG.quickToken || 'REMIDIAL';
+      el.value = APP_CONFIG.quickToken || 'LATIHAN7';
       el.focus();
     }
 
@@ -1458,6 +1489,12 @@
       initFishEntities();
       showScreen('gameScreen');
       showCanvasToast('Geser kapal tepat di atas ikan lalu klik LEMPAR KAIL!');
+
+      if (playMode === 'online' || APP_CONFIG.offlineAntiCheat) {
+        document.getElementById('rulesTokenBadge').textContent = playMode === 'offline' ? 'OFFLINE' : `TOKEN: ${player.token}`;
+        document.getElementById('rulesTargetPts').textContent = APP_CONFIG.targetScore;
+        openModal('rulesModal');
+      }
 
       if (playMode === 'online') {
         teacherWatchToken = player.token;
@@ -1693,7 +1730,8 @@
 
     function updateGamePhysics(dt) {
       const modalOpen = !document.getElementById('questionModal').classList.contains('hidden')
-                     || !document.getElementById('feedbackModal').classList.contains('hidden');
+                     || !document.getElementById('feedbackModal').classList.contains('hidden')
+                     || !document.getElementById('rulesModal').classList.contains('hidden');
       if (modalOpen) return;
 
       // Gerak perahu
@@ -2212,14 +2250,72 @@
     }
 
     // ==================== KEAMANAN ANTI-CURANG ====================
+    function kickStudentForCheating() {
+      const kickedToken = player.token;
+      const kickedCls = player.cls;
+      const kickedName = player.name;
+      const totalCheats = player.cheats;
+
+      // Hapus progres tersimpan di browser agar wajib mulai dari awal
+      try {
+        const all = loadSavedProfiles();
+        delete all[getProfileKey(kickedToken, kickedCls, kickedName)];
+        localStorage.setItem(STORAGE_KEY_PROFILES, JSON.stringify(all));
+      } catch (e) {}
+
+      // Laporkan status reset & dikeluarkan ke Panel Guru (jika online)
+      if (player.mode === 'online' && kickedToken && kickedToken !== 'OFFLINE') {
+        const resetPayload = {
+          n: kickedName, c: kickedCls, s: 0,
+          ok: 0, ng: 0, ch: totalCheats, ff: player.fastFlags,
+          fc: 0, tf: '⛔ DIKELUARKAN (Reset)', u: Date.now()
+        };
+        getRoomMap(kickedToken).set(`${kickedCls}|${kickedName.toLowerCase()}`, resetPayload);
+        tokenDirty.set(kickedToken, true);
+        if (mqttClient && mqttConnected && !mqttBlocked) {
+          try {
+            const safeKey = encodeURIComponent(`${kickedCls}_${kickedName.toLowerCase()}`).slice(0, 48);
+            mqttClient.publish(`mancingpai/v4/${kickedToken}/p/${safeKey}`, JSON.stringify(resetPayload), { retain: true, qos: 0 });
+          } catch (e) {}
+        }
+      }
+
+      // Reset state pemain dan keluarkan ke layar login
+      isGameActive = false;
+      activeQuestion = null;
+      activeTargetFish = null;
+      document.body.classList.remove('no-select');
+      ['questionModal', 'feedbackModal', 'cheatModal', 'rulesModal', 'bagModal', 'leaderboardModal', 'splitScreenOverlay'].forEach(closeModal);
+
+      player = {
+        name: '', cls: '', token: '', mode: playMode,
+        score: 0, correct: 0, wrong: 0, cheats: 0, fastFlags: 0,
+        fishCaught: [], decks: { dangkal: [], tengah: [], dalam: [], rare: [] },
+        updatedAt: 0
+      };
+
+      showScreen('loginScreen');
+      playTone(120, 0.45, 'sawtooth', 0.14);
+      openModal('kickedModal');
+    }
+
     function triggerCheatPenalty(reason) {
       if (!isGameActive) return;
       if (player.mode === 'offline' && !APP_CONFIG.offlineAntiCheat) return;
       if (document.getElementById('questionModal').classList.contains('hidden')) return;
+      const now = Date.now();
+      if (now - lastCheatAt < 800) return;
+      lastCheatAt = now;
 
       closeModal('questionModal');
       activeQuestion = null;
       player.cheats += 1;
+
+      if (player.cheats >= MAX_CHEAT_LIMIT) {
+        kickStudentForCheating();
+        return;
+      }
+
       player.score = Math.max(0, player.score - 2);
       updateScoreHeader();
       saveCurrentProfile();
@@ -2428,7 +2524,7 @@
         school: document.getElementById('cfgSchool').value.trim() || 'Sekolah Nusantara',
         classes: classesRaw.length ? classesRaw : ['7A', '7B', '7C'],
         targetScore: Math.max(10, parseInt(document.getElementById('cfgTarget').value, 10) || 100),
-        quickToken: (document.getElementById('cfgQuickToken').value.trim().toUpperCase()) || 'REMIDIAL',
+        quickToken: (document.getElementById('cfgQuickToken').value.trim().toUpperCase()) || 'LATIHAN7',
         teacherPassword: document.getElementById('cfgPassword').value.trim() || '123456',
         offlineAntiCheat: document.getElementById('cfgOfflineCheat').value === 'true',
         depths: {
@@ -2700,7 +2796,8 @@
         if (e.key === 'ArrowRight' || e.key === 'd') moveDir = 1;
         if (e.key === ' ' || e.key === 'Enter') {
           if (document.getElementById('questionModal').classList.contains('hidden') &&
-              document.getElementById('feedbackModal').classList.contains('hidden')) {
+              document.getElementById('feedbackModal').classList.contains('hidden') &&
+              document.getElementById('rulesModal').classList.contains('hidden')) {
             e.preventDefault();
             castHook();
           }
